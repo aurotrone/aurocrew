@@ -502,6 +502,537 @@ wheels = [
 ]
 
 [[package]]
+name = "aurocrew"
+source = { editable = "lib/aurocrew" }
+dependencies = [
+    { name = "aurocrew-cli" },
+    { name = "aurocrew-core" },
+    { name = "cel-python" },
+    { name = "click" },
+    { name = "httpx" },
+    { name = "json-repair" },
+    { name = "json5" },
+    { name = "lancedb" },
+    { name = "openai" },
+    { name = "opentelemetry-api" },
+    { name = "opentelemetry-sdk" },
+    { name = "pydantic" },
+    { name = "pydantic-settings" },
+    { name = "pyjwt" },
+    { name = "python-dotenv" },
+    { name = "pyyaml" },
+    { name = "qdrant-client" },
+    { name = "tomli", marker = "python_full_version < '3.11'" },
+]
+
+[package.optional-dependencies]
+a2a = [
+    { name = "a2a-sdk" },
+    { name = "aiocache", extra = ["memcached", "redis"] },
+    { name = "httpx-auth" },
+    { name = "httpx-sse" },
+]
+anthropic = [
+    { name = "anthropic" },
+]
+aws = [
+    { name = "aiobotocore" },
+    { name = "boto3" },
+]
+azure-ai-inference = [
+    { name = "azure-ai-inference" },
+    { name = "azure-identity" },
+]
+bedrock = [
+    { name = "aiobotocore" },
+    { name = "boto3" },
+]
+chromadb = [
+    { name = "chromadb" },
+    { name = "oauthlib" },
+]
+docling = [
+    { name = "docling" },
+    { name = "docling-core", extra = ["chunking"] },
+]
+embeddings = [
+    { name = "tiktoken" },
+]
+file-processing = [
+    { name = "aurocrew-files" },
+]
+google-genai = [
+    { name = "google-genai" },
+]
+litellm = [
+    { name = "instructor" },
+    { name = "litellm" },
+]
+mem0 = [
+    { name = "mem0ai" },
+]
+openpyxl = [
+    { name = "openpyxl" },
+]
+pandas = [
+    { name = "pandas" },
+]
+pdf = [
+    { name = "markdown-it-py" },
+    { name = "weasyprint" },
+]
+pdfplumber = [
+    { name = "pdfplumber" },
+]
+qdrant = [
+    { name = "qdrant-client", extra = ["fastembed"] },
+]
+qdrant-edge = [
+    { name = "qdrant-edge-py" },
+]
+spreadsheets = [
+    { name = "aurocrew-files", extra = ["spreadsheets"] },
+    { name = "aurocrew-tools" },
+]
+tools = [
+    { name = "aurocrew-tools" },
+]
+voyageai = [
+    { name = "voyageai" },
+]
+watson = [
+    { name = "ibm-watsonx-ai" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "a2a-sdk", marker = "extra == 'a2a'", specifier = "~=0.3.10" },
+    { name = "aiobotocore", marker = "extra == 'aws'", specifier = "~=3.8.0" },
+    { name = "aiobotocore", marker = "extra == 'bedrock'", specifier = "~=3.8.0" },
+    { name = "aiocache", extras = ["memcached", "redis"], marker = "extra == 'a2a'", specifier = "~=0.12.3" },
+    { name = "anthropic", marker = "extra == 'anthropic'", specifier = "~=0.73.0" },
+    { name = "aurocrew-cli", editable = "lib/cli" },
+    { name = "aurocrew-core", editable = "lib/aurocrew-core" },
+    { name = "aurocrew-files", marker = "extra == 'file-processing'", editable = "lib/aurocrew-files" },
+    { name = "aurocrew-files", extras = ["spreadsheets"], marker = "extra == 'spreadsheets'", editable = "lib/aurocrew-files" },
+    { name = "aurocrew-tools", marker = "extra == 'spreadsheets'", editable = "lib/aurocrew-tools" },
+    { name = "aurocrew-tools", marker = "extra == 'tools'", editable = "lib/aurocrew-tools" },
+    { name = "azure-ai-inference", marker = "extra == 'azure-ai-inference'", specifier = "~=1.0.0b9" },
+    { name = "azure-identity", marker = "extra == 'azure-ai-inference'", specifier = ">=1.17.0,<2" },
+    { name = "boto3", marker = "extra == 'aws'", specifier = "~=1.43.46" },
+    { name = "boto3", marker = "extra == 'bedrock'", specifier = "~=1.43.46" },
+    { name = "cel-python", specifier = ">=0.5.0,<0.6" },
+    { name = "chromadb", marker = "extra == 'chromadb'", specifier = "~=1.5.9" },
+    { name = "click", specifier = ">=8.1.7,<9" },
+    { name = "docling", marker = "extra == 'docling'", specifier = "~=2.144.0" },
+    { name = "docling-core", extras = ["chunking"], marker = "extra == 'docling'", specifier = ">=2.103.1,<3" },
+    { name = "google-genai", marker = "extra == 'google-genai'", specifier = "~=1.65.0" },
+    { name = "httpx", specifier = "~=0.28.1" },
+    { name = "httpx-auth", marker = "extra == 'a2a'", specifier = "~=0.23.1" },
+    { name = "httpx-sse", marker = "extra == 'a2a'", specifier = "~=0.4.0" },
+    { name = "ibm-watsonx-ai", marker = "extra == 'watson'", specifier = "~=1.3.39" },
+    { name = "instructor", marker = "extra == 'litellm'", specifier = ">=1.3.3,<1.16" },
+    { name = "json-repair", specifier = "~=0.60.1" },
+    { name = "json5", specifier = "~=0.10.0" },
+    { name = "lancedb", specifier = ">=0.33.0,<1.0.0" },
+    { name = "litellm", marker = "extra == 'litellm'", specifier = ">=1.105.3,<1.105.4" },
+    { name = "markdown-it-py", marker = "extra == 'pdf'", specifier = ">=3.0.0,<5" },
+    { name = "mem0ai", marker = "extra == 'mem0'", specifier = ">=2.0.0,<3" },
+    { name = "oauthlib", marker = "extra == 'chromadb'", specifier = ">=4.0.1,<5" },
+    { name = "openai", specifier = ">=2.30.0,<3" },
+    { name = "openpyxl", marker = "extra == 'openpyxl'", specifier = "~=3.1.5" },
+    { name = "opentelemetry-api", specifier = ">=1.45.2,<2" },
+    { name = "opentelemetry-sdk", specifier = ">=1.45.2,<2" },
+    { name = "pandas", marker = "extra == 'pandas'", specifier = "~=2.2.3" },
+    { name = "pdfplumber", marker = "extra == 'pdfplumber'", specifier = "~=0.11.4" },
+    { name = "pydantic", specifier = ">=2.11.9,<3" },
+    { name = "pydantic-settings", specifier = ">=2.14.2,<3" },
+    { name = "pyjwt", specifier = ">=2.15.0,<3" },
+    { name = "python-dotenv", specifier = ">=1.2.2,<2" },
+    { name = "pyyaml", specifier = "~=6.0" },
+    { name = "qdrant-client", specifier = "~=1.14.3" },
+    { name = "qdrant-client", extras = ["fastembed"], marker = "extra == 'qdrant'", specifier = "~=1.14.3" },
+    { name = "qdrant-edge-py", marker = "extra == 'qdrant-edge'", specifier = ">=0.6.0" },
+    { name = "tiktoken", marker = "extra == 'embeddings'", specifier = ">=0.8.0,<0.13" },
+    { name = "tomli", marker = "python_full_version < '3.11'", specifier = "~=2.0.2" },
+    { name = "voyageai", marker = "extra == 'voyageai'", specifier = "~=0.3.5" },
+    { name = "weasyprint", marker = "extra == 'pdf'", specifier = "~=70.0" },
+]
+provides-extras = ["a2a", "anthropic", "aws", "azure-ai-inference", "bedrock", "chromadb", "docling", "embeddings", "file-processing", "google-genai", "litellm", "mem0", "openpyxl", "pandas", "pdf", "pdfplumber", "qdrant", "qdrant-edge", "spreadsheets", "tools", "voyageai", "watson"]
+
+[[package]]
+name = "aurocrew-cli"
+source = { editable = "lib/cli" }
+dependencies = [
+    { name = "aurocrew-core" },
+    { name = "certifi" },
+    { name = "click" },
+    { name = "httpx" },
+    { name = "packaging" },
+    { name = "pydantic" },
+    { name = "python-dotenv" },
+    { name = "rich" },
+    { name = "textual" },
+    { name = "tomli", marker = "python_full_version < '3.11'" },
+    { name = "tomli-w" },
+    { name = "uv" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "aurocrew-core", editable = "lib/aurocrew-core" },
+    { name = "certifi", specifier = ">=2026.10.18" },
+    { name = "click", specifier = ">=8.1.7,<9" },
+    { name = "httpx", specifier = "~=0.28.1" },
+    { name = "packaging", specifier = ">=23.0" },
+    { name = "pydantic", specifier = ">=2.11.9,<3" },
+    { name = "python-dotenv", specifier = ">=1.2.2,<2" },
+    { name = "rich", specifier = ">=13.7.1" },
+    { name = "textual", specifier = ">=7.5.0" },
+    { name = "tomli", marker = "python_full_version < '3.11'", specifier = "~=2.0.2" },
+    { name = "tomli-w", specifier = "~=1.1.0" },
+    { name = "uv", specifier = ">=0.13.4,<1" },
+]
+
+[[package]]
+name = "aurocrew-core"
+source = { editable = "lib/aurocrew-core" }
+dependencies = [
+    { name = "cryptography" },
+    { name = "httpx" },
+    { name = "opentelemetry-api" },
+    { name = "opentelemetry-sdk" },
+    { name = "packaging" },
+    { name = "portalocker" },
+    { name = "pydantic" },
+    { name = "pyjwt" },
+    { name = "rich" },
+    { name = "tomli", marker = "python_full_version < '3.11'" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "cryptography", specifier = ">=42.0" },
+    { name = "httpx", specifier = "~=0.28.1" },
+    { name = "opentelemetry-api", specifier = ">=1.45.2,<2" },
+    { name = "opentelemetry-sdk", specifier = ">=1.45.2,<2" },
+    { name = "packaging", specifier = ">=23.0" },
+    { name = "portalocker", specifier = "~=2.7.0" },
+    { name = "pydantic", specifier = ">=2.11.9,<3" },
+    { name = "pyjwt", specifier = ">=2.15.0,<3" },
+    { name = "rich", specifier = ">=13.7.1" },
+    { name = "tomli", marker = "python_full_version < '3.11'", specifier = "~=2.0.2" },
+]
+
+[[package]]
+name = "aurocrew-devtools"
+source = { editable = "lib/devtools" }
+dependencies = [
+    { name = "click" },
+    { name = "openai" },
+    { name = "pygithub" },
+    { name = "python-dotenv" },
+    { name = "pyyaml" },
+    { name = "rich" },
+    { name = "tomlkit" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "click", specifier = ">=8.1.7,<9" },
+    { name = "openai", specifier = ">=1.83.0,<3" },
+    { name = "pygithub", specifier = "~=1.59.1" },
+    { name = "python-dotenv", specifier = ">=1.2.2,<2" },
+    { name = "pyyaml", specifier = "~=6.0" },
+    { name = "rich", specifier = ">=13.9.4" },
+    { name = "tomlkit", specifier = "~=0.13.2" },
+]
+
+[[package]]
+name = "aurocrew-files"
+source = { editable = "lib/aurocrew-files" }
+dependencies = [
+    { name = "aiocache" },
+    { name = "aiofiles" },
+    { name = "aurocrew-core" },
+    { name = "av", version = "17.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "av", version = "18.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
+    { name = "av", version = "19.0.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "pillow", version = "12.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "pillow", version = "13.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "pypdf" },
+    { name = "python-magic" },
+    { name = "requests" },
+    { name = "tinytag" },
+]
+
+[package.optional-dependencies]
+spreadsheets = [
+    { name = "charset-normalizer" },
+    { name = "pandas" },
+    { name = "python-calamine", version = "0.8.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "python-calamine", version = "0.9.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "aiocache", specifier = "~=0.12.3" },
+    { name = "aiofiles", specifier = "~=24.1.0" },
+    { name = "aurocrew-core", editable = "lib/aurocrew-core" },
+    { name = "av", marker = "python_full_version < '3.11'", specifier = ">=17.1.0,<18" },
+    { name = "av", marker = "python_full_version == '3.11.*'", specifier = ">=18.1.0,<19" },
+    { name = "av", marker = "python_full_version >= '3.12'", specifier = ">=19.0.2,<20" },
+    { name = "charset-normalizer", marker = "extra == 'spreadsheets'", specifier = ">=3.4" },
+    { name = "pandas", marker = "python_full_version >= '3.11' and extra == 'spreadsheets'", specifier = ">=2.2.3,<4" },
+    { name = "pandas", marker = "python_full_version < '3.11' and extra == 'spreadsheets'", specifier = ">=2.2.3,<2.4" },
+    { name = "pillow", marker = "python_full_version < '3.11'", specifier = ">=12.3.0,<13" },
+    { name = "pillow", marker = "python_full_version >= '3.11'", specifier = ">=13.0.0" },
+    { name = "pypdf", specifier = ">=7.2.0,<8" },
+    { name = "python-calamine", marker = "python_full_version >= '3.11' and extra == 'spreadsheets'", specifier = ">=0.9.0,<1" },
+    { name = "python-calamine", marker = "python_full_version < '3.11' and extra == 'spreadsheets'", specifier = "==0.8.3" },
+    { name = "python-magic", specifier = ">=0.4.27" },
+    { name = "requests", specifier = ">=2.33.0,<3" },
+    { name = "tinytag", specifier = ">=2.3.0,<3" },
+]
+provides-extras = ["spreadsheets"]
+
+[[package]]
+name = "aurocrew-tools"
+source = { editable = "lib/aurocrew-tools" }
+dependencies = [
+    { name = "aurocrew" },
+    { name = "beautifulsoup4", version = "4.13.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "beautifulsoup4", version = "4.15.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "httpx" },
+    { name = "pymupdf" },
+    { name = "python-docx" },
+    { name = "pytube" },
+    { name = "requests" },
+    { name = "soupsieve", version = "2.10", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11.5'" },
+    { name = "soupsieve", version = "4.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11.5'" },
+    { name = "youtube-transcript-api" },
+]
+
+[package.optional-dependencies]
+apify = [
+    { name = "langchain-apify" },
+]
+azure-documentdb = [
+    { name = "azure-identity" },
+    { name = "pymongo", version = "4.18.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "pymongo", version = "4.19.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+]
+beautifulsoup4 = [
+    { name = "beautifulsoup4", version = "4.13.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "beautifulsoup4", version = "4.15.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+]
+bedrock = [
+    { name = "beautifulsoup4", version = "4.13.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "beautifulsoup4", version = "4.15.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "bedrock-agentcore" },
+    { name = "nest-asyncio" },
+    { name = "playwright" },
+]
+browserbase = [
+    { name = "browserbase" },
+]
+composio-core = [
+    { name = "composio-core" },
+]
+contextual = [
+    { name = "contextual-client" },
+    { name = "nest-asyncio" },
+]
+couchbase = [
+    { name = "couchbase" },
+]
+databricks-sdk = [
+    { name = "databricks-sdk" },
+]
+daytona = [
+    { name = "daytona" },
+]
+e2b = [
+    { name = "e2b", version = "2.20.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "e2b", version = "2.64.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "e2b-code-interpreter" },
+    { name = "wcmatch", version = "10.2.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "wcmatch", version = "13.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' and python_full_version < '3.11.5'" },
+    { name = "wcmatch", version = "13.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11.5'" },
+]
+exa-py = [
+    { name = "exa-py" },
+]
+firecrawl-py = [
+    { name = "firecrawl-py" },
+]
+github = [
+    { name = "gitpython" },
+    { name = "pygithub" },
+]
+hyperbrowser = [
+    { name = "hyperbrowser" },
+]
+linkup-sdk = [
+    { name = "linkup-sdk" },
+]
+mcp = [
+    { name = "mcp" },
+    { name = "mcpadapt", version = "0.1.19", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "mcpadapt", version = "0.1.20", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+mongodb = [
+    { name = "pymongo", version = "4.18.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "pymongo", version = "4.19.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+]
+multion = [
+    { name = "multion" },
+]
+mysql = [
+    { name = "pymysql" },
+]
+oracledb = [
+    { name = "oracledb" },
+]
+oxylabs = [
+    { name = "oxylabs" },
+]
+patronus = [
+    { name = "patronus" },
+]
+postgresql = [
+    { name = "psycopg2-binary" },
+]
+qdrant-client = [
+    { name = "qdrant-client" },
+]
+rag = [
+    { name = "lxml" },
+    { name = "openpyxl" },
+    { name = "python-docx" },
+]
+scrapegraph-py = [
+    { name = "scrapegraph-py" },
+]
+scrapfly-sdk = [
+    { name = "scrapfly-sdk" },
+]
+selenium = [
+    { name = "selenium" },
+]
+serpapi = [
+    { name = "serpapi" },
+]
+singlestore = [
+    { name = "singlestoredb" },
+    { name = "sqlalchemy" },
+]
+snowflake = [
+    { name = "cryptography" },
+    { name = "snowflake-connector-python", version = "4.8.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "snowflake-connector-python", version = "4.8.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "snowflake-sqlalchemy" },
+]
+spider-client = [
+    { name = "spider-client" },
+]
+sqlalchemy = [
+    { name = "sqlalchemy" },
+]
+stagehand = [
+    { name = "stagehand" },
+]
+tavily-python = [
+    { name = "tavily-python" },
+]
+typesafe-sdk = [
+    { name = "typesafe-sdk" },
+]
+weaviate-client = [
+    { name = "weaviate-client", version = "4.16.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' or (python_full_version >= '3.13' and platform_machine != 's390x')" },
+    { name = "weaviate-client", version = "4.21.3", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.11' and python_full_version < '3.13') or (python_full_version >= '3.13' and platform_machine == 's390x')" },
+]
+xml = [
+    { name = "nltk" },
+    { name = "unstructured", version = "0.18.32", source = { registry = "https://pypi.org/simple" }, extra = ["all-docs", "local-inference"], marker = "python_full_version < '3.11'" },
+    { name = "unstructured", version = "0.24.1", source = { registry = "https://pypi.org/simple" }, extra = ["all-docs", "local-inference"], marker = "python_full_version >= '3.11'" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "aurocrew", editable = "lib/aurocrew" },
+    { name = "azure-identity", marker = "extra == 'azure-documentdb'", specifier = ">=1.17.0,<2" },
+    { name = "beautifulsoup4", specifier = ">=4.13.4,<5" },
+    { name = "beautifulsoup4", marker = "extra == 'beautifulsoup4'", specifier = ">=4.12.3" },
+    { name = "beautifulsoup4", marker = "extra == 'bedrock'", specifier = ">=4.13.4" },
+    { name = "bedrock-agentcore", marker = "extra == 'bedrock'", specifier = ">=1.18.1,<2.0.0" },
+    { name = "browserbase", marker = "extra == 'browserbase'", specifier = ">=1.0.5" },
+    { name = "composio-core", marker = "extra == 'composio-core'", specifier = ">=0.6.11.post1" },
+    { name = "contextual-client", marker = "extra == 'contextual'", specifier = ">=0.1.0" },
+    { name = "couchbase", marker = "extra == 'couchbase'", specifier = ">=4.6.0" },
+    { name = "cryptography", marker = "extra == 'snowflake'", specifier = ">=43.0.3" },
+    { name = "databricks-sdk", marker = "extra == 'databricks-sdk'", specifier = ">=0.46.0" },
+    { name = "daytona", marker = "extra == 'daytona'", specifier = "~=0.140.0" },
+    { name = "e2b", marker = "python_full_version >= '3.11' and extra == 'e2b'", specifier = "~=2.64.0" },
+    { name = "e2b", marker = "python_full_version < '3.11' and extra == 'e2b'", specifier = "~=2.20.0" },
+    { name = "e2b-code-interpreter", marker = "extra == 'e2b'", specifier = "~=2.6.0" },
+    { name = "exa-py", marker = "extra == 'exa-py'", specifier = ">=1.8.7" },
+    { name = "firecrawl-py", marker = "extra == 'firecrawl-py'", specifier = ">=1.8.0" },
+    { name = "gitpython", marker = "extra == 'github'", specifier = ">=3.2.1,<4" },
+    { name = "httpx", specifier = "~=0.28.1" },
+    { name = "hyperbrowser", marker = "extra == 'hyperbrowser'", specifier = ">=0.18.0" },
+    { name = "langchain-apify", marker = "extra == 'apify'", specifier = ">=0.1.2,<1.0.0" },
+    { name = "linkup-sdk", marker = "extra == 'linkup-sdk'", specifier = ">=0.2.2" },
+    { name = "lxml", marker = "extra == 'rag'", specifier = ">=6.1.0,<7" },
+    { name = "mcp", marker = "extra == 'mcp'", specifier = ">=1.30.0,<2" },
+    { name = "mcpadapt", marker = "extra == 'mcp'", specifier = ">=0.1.9" },
+    { name = "multion", marker = "extra == 'multion'", specifier = ">=1.1.0" },
+    { name = "nest-asyncio", marker = "extra == 'bedrock'", specifier = ">=1.6.0" },
+    { name = "nest-asyncio", marker = "extra == 'contextual'", specifier = ">=1.6.0" },
+    { name = "nltk", marker = "extra == 'xml'", specifier = ">=3.10.4" },
+    { name = "openpyxl", marker = "extra == 'rag'", specifier = ">=3.1.5" },
+    { name = "oracledb", marker = "extra == 'oracledb'", specifier = ">=2.2.0" },
+    { name = "oxylabs", marker = "extra == 'oxylabs'", specifier = ">=2.0.0,<4" },
+    { name = "patronus", marker = "extra == 'patronus'", specifier = ">=0.0.16" },
+    { name = "playwright", marker = "extra == 'bedrock'", specifier = ">=1.52.0" },
+    { name = "psycopg2-binary", marker = "extra == 'postgresql'", specifier = ">=2.9.10" },
+    { name = "pygithub", marker = "extra == 'github'", specifier = "==1.59.1" },
+    { name = "pymongo", marker = "python_full_version >= '3.11' and extra == 'azure-documentdb'", specifier = ">=4.18.3" },
+    { name = "pymongo", marker = "python_full_version >= '3.11' and extra == 'mongodb'", specifier = ">=4.18.3" },
+    { name = "pymongo", marker = "python_full_version < '3.11' and extra == 'azure-documentdb'", specifier = ">=4.18.2,<4.18.3" },
+    { name = "pymongo", marker = "python_full_version < '3.11' and extra == 'mongodb'", specifier = ">=4.18.2,<4.18.3" },
+    { name = "pymupdf", specifier = ">=1.26.6,!=1.28.*,<3" },
+    { name = "pymysql", marker = "extra == 'mysql'", specifier = ">=1.1.1" },
+    { name = "python-docx", specifier = "~=1.2.0" },
+    { name = "python-docx", marker = "extra == 'rag'", specifier = ">=1.1.0" },
+    { name = "pytube", specifier = "~=15.0.0" },
+    { name = "qdrant-client", marker = "extra == 'qdrant-client'", specifier = ">=1.12.1" },
+    { name = "requests", specifier = ">=2.33.0,<3" },
+    { name = "scrapegraph-py", marker = "extra == 'scrapegraph-py'", specifier = ">=1.9.0,<2" },
+    { name = "scrapfly-sdk", marker = "extra == 'scrapfly-sdk'", specifier = ">=0.8.19" },
+    { name = "selenium", marker = "extra == 'selenium'", specifier = ">=4.27.1" },
+    { name = "serpapi", marker = "extra == 'serpapi'", specifier = ">=0.1.5" },
+    { name = "singlestoredb", marker = "extra == 'singlestore'", specifier = ">=1.12.4" },
+    { name = "snowflake-connector-python", marker = "python_full_version >= '3.11' and extra == 'snowflake'", specifier = ">=4.8.1,<5" },
+    { name = "snowflake-connector-python", marker = "python_full_version < '3.11' and extra == 'snowflake'", specifier = ">=4.7.3,<5" },
+    { name = "snowflake-sqlalchemy", marker = "extra == 'snowflake'", specifier = ">=1.11.0" },
+    { name = "soupsieve", marker = "python_full_version < '3.11.5'", specifier = ">=2.10" },
+    { name = "soupsieve", marker = "python_full_version >= '3.11.5'", specifier = ">=4.0" },
+    { name = "spider-client", marker = "extra == 'spider-client'", specifier = ">=0.1.25" },
+    { name = "sqlalchemy", marker = "extra == 'singlestore'", specifier = ">=2.0.40" },
+    { name = "sqlalchemy", marker = "extra == 'sqlalchemy'", specifier = ">=2.0.35" },
+    { name = "stagehand", marker = "extra == 'stagehand'", specifier = ">=0.4.1" },
+    { name = "tavily-python", marker = "extra == 'tavily-python'", specifier = "~=0.7.14" },
+    { name = "typesafe-sdk", marker = "extra == 'typesafe-sdk'", specifier = ">=0.7.5" },
+    { name = "unstructured", extras = ["all-docs", "local-inference"], marker = "python_full_version >= '3.11' and extra == 'xml'", specifier = ">=0.24.0" },
+    { name = "unstructured", extras = ["all-docs", "local-inference"], marker = "python_full_version < '3.11' and extra == 'xml'", specifier = ">=0.17.2" },
+    { name = "wcmatch", marker = "python_full_version >= '3.11' and extra == 'e2b'", specifier = ">=11.2" },
+    { name = "weaviate-client", marker = "extra == 'weaviate-client'", specifier = ">=4.10.2" },
+    { name = "youtube-transcript-api", specifier = "~=1.2.2" },
+]
+provides-extras = ["apify", "azure-documentdb", "beautifulsoup4", "bedrock", "browserbase", "composio-core", "contextual", "couchbase", "databricks-sdk", "daytona", "e2b", "exa-py", "firecrawl-py", "github", "hyperbrowser", "linkup-sdk", "mcp", "mongodb", "multion", "mysql", "oracledb", "oxylabs", "patronus", "postgresql", "qdrant-client", "rag", "scrapegraph-py", "scrapfly-sdk", "selenium", "serpapi", "singlestore", "snowflake", "spider-client", "sqlalchemy", "stagehand", "tavily-python", "typesafe-sdk", "weaviate-client", "xml"]
+
+[[package]]
 name = "authlib"
 version = "1.9.1"
 source = { registry = "https://pypi.org/simple" }
@@ -1660,537 +2191,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/6f/a3/37fd54af47fbb415129a3406f52b16c288ed7541eb844a035f9979344308/couchbase-4.6.1-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:45bb413b4d9a46af3439950ebc7eee10573183cdcee6a5008b1eaf46b79c9c62", size = 7335676, upload-time = "2026-04-29T21:27:30.954Z" },
     { url = "https://files.pythonhosted.org/packages/eb/21/4b5e94128a30411bb9e7b97c72b9526f62125e59021eaaafa0c49e47510a/couchbase-4.6.1-cp313-cp313-win_amd64.whl", hash = "sha256:00a36c419e69ef5e5063d959840a2164df7b65a8f2ab5da684ea8eecbfac8713", size = 4544555, upload-time = "2026-04-29T21:27:33.03Z" },
 ]
-
-[[package]]
-name = "aurocrew"
-source = { editable = "lib/aurocrew" }
-dependencies = [
-    { name = "cel-python" },
-    { name = "click" },
-    { name = "aurocrew-cli" },
-    { name = "aurocrew-core" },
-    { name = "httpx" },
-    { name = "json-repair" },
-    { name = "json5" },
-    { name = "lancedb" },
-    { name = "openai" },
-    { name = "opentelemetry-api" },
-    { name = "opentelemetry-sdk" },
-    { name = "pydantic" },
-    { name = "pydantic-settings" },
-    { name = "pyjwt" },
-    { name = "python-dotenv" },
-    { name = "pyyaml" },
-    { name = "qdrant-client" },
-    { name = "tomli", marker = "python_full_version < '3.11'" },
-]
-
-[package.optional-dependencies]
-a2a = [
-    { name = "a2a-sdk" },
-    { name = "aiocache", extra = ["memcached", "redis"] },
-    { name = "httpx-auth" },
-    { name = "httpx-sse" },
-]
-anthropic = [
-    { name = "anthropic" },
-]
-aws = [
-    { name = "aiobotocore" },
-    { name = "boto3" },
-]
-azure-ai-inference = [
-    { name = "azure-ai-inference" },
-    { name = "azure-identity" },
-]
-bedrock = [
-    { name = "aiobotocore" },
-    { name = "boto3" },
-]
-chromadb = [
-    { name = "chromadb" },
-    { name = "oauthlib" },
-]
-docling = [
-    { name = "docling" },
-    { name = "docling-core", extra = ["chunking"] },
-]
-embeddings = [
-    { name = "tiktoken" },
-]
-file-processing = [
-    { name = "aurocrew-files" },
-]
-google-genai = [
-    { name = "google-genai" },
-]
-litellm = [
-    { name = "instructor" },
-    { name = "litellm" },
-]
-mem0 = [
-    { name = "mem0ai" },
-]
-openpyxl = [
-    { name = "openpyxl" },
-]
-pandas = [
-    { name = "pandas" },
-]
-pdf = [
-    { name = "markdown-it-py" },
-    { name = "weasyprint" },
-]
-pdfplumber = [
-    { name = "pdfplumber" },
-]
-qdrant = [
-    { name = "qdrant-client", extra = ["fastembed"] },
-]
-qdrant-edge = [
-    { name = "qdrant-edge-py" },
-]
-spreadsheets = [
-    { name = "aurocrew-files", extra = ["spreadsheets"] },
-    { name = "aurocrew-tools" },
-]
-tools = [
-    { name = "aurocrew-tools" },
-]
-voyageai = [
-    { name = "voyageai" },
-]
-watson = [
-    { name = "ibm-watsonx-ai" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "a2a-sdk", marker = "extra == 'a2a'", specifier = "~=0.3.10" },
-    { name = "aiobotocore", marker = "extra == 'aws'", specifier = "~=3.8.0" },
-    { name = "aiobotocore", marker = "extra == 'bedrock'", specifier = "~=3.8.0" },
-    { name = "aiocache", extras = ["memcached", "redis"], marker = "extra == 'a2a'", specifier = "~=0.12.3" },
-    { name = "anthropic", marker = "extra == 'anthropic'", specifier = "~=0.73.0" },
-    { name = "azure-ai-inference", marker = "extra == 'azure-ai-inference'", specifier = "~=1.0.0b9" },
-    { name = "azure-identity", marker = "extra == 'azure-ai-inference'", specifier = ">=1.17.0,<2" },
-    { name = "boto3", marker = "extra == 'aws'", specifier = "~=1.43.46" },
-    { name = "boto3", marker = "extra == 'bedrock'", specifier = "~=1.43.46" },
-    { name = "cel-python", specifier = ">=0.5.0,<0.6" },
-    { name = "chromadb", marker = "extra == 'chromadb'", specifier = "~=1.5.9" },
-    { name = "click", specifier = ">=8.1.7,<9" },
-    { name = "aurocrew-cli", editable = "lib/cli" },
-    { name = "aurocrew-core", editable = "lib/aurocrew-core" },
-    { name = "aurocrew-files", marker = "extra == 'file-processing'", editable = "lib/aurocrew-files" },
-    { name = "aurocrew-files", extras = ["spreadsheets"], marker = "extra == 'spreadsheets'", editable = "lib/aurocrew-files" },
-    { name = "aurocrew-tools", marker = "extra == 'spreadsheets'", editable = "lib/aurocrew-tools" },
-    { name = "aurocrew-tools", marker = "extra == 'tools'", editable = "lib/aurocrew-tools" },
-    { name = "docling", marker = "extra == 'docling'", specifier = "~=2.144.0" },
-    { name = "docling-core", extras = ["chunking"], marker = "extra == 'docling'", specifier = ">=2.103.1,<3" },
-    { name = "google-genai", marker = "extra == 'google-genai'", specifier = "~=1.65.0" },
-    { name = "httpx", specifier = "~=0.28.1" },
-    { name = "httpx-auth", marker = "extra == 'a2a'", specifier = "~=0.23.1" },
-    { name = "httpx-sse", marker = "extra == 'a2a'", specifier = "~=0.4.0" },
-    { name = "ibm-watsonx-ai", marker = "extra == 'watson'", specifier = "~=1.3.39" },
-    { name = "instructor", marker = "extra == 'litellm'", specifier = ">=1.3.3,<1.16" },
-    { name = "json-repair", specifier = "~=0.60.1" },
-    { name = "json5", specifier = "~=0.10.0" },
-    { name = "lancedb", specifier = ">=0.33.0,<1.0.0" },
-    { name = "litellm", marker = "extra == 'litellm'", specifier = ">=1.105.3,<1.105.4" },
-    { name = "markdown-it-py", marker = "extra == 'pdf'", specifier = ">=3.0.0,<5" },
-    { name = "mem0ai", marker = "extra == 'mem0'", specifier = ">=2.0.0,<3" },
-    { name = "oauthlib", marker = "extra == 'chromadb'", specifier = ">=4.0.1,<5" },
-    { name = "openai", specifier = ">=2.30.0,<3" },
-    { name = "openpyxl", marker = "extra == 'openpyxl'", specifier = "~=3.1.5" },
-    { name = "opentelemetry-api", specifier = ">=1.45.2,<2" },
-    { name = "opentelemetry-sdk", specifier = ">=1.45.2,<2" },
-    { name = "pandas", marker = "extra == 'pandas'", specifier = "~=2.2.3" },
-    { name = "pdfplumber", marker = "extra == 'pdfplumber'", specifier = "~=0.11.4" },
-    { name = "pydantic", specifier = ">=2.11.9,<3" },
-    { name = "pydantic-settings", specifier = ">=2.14.2,<3" },
-    { name = "pyjwt", specifier = ">=2.15.0,<3" },
-    { name = "python-dotenv", specifier = ">=1.2.2,<2" },
-    { name = "pyyaml", specifier = "~=6.0" },
-    { name = "qdrant-client", specifier = "~=1.14.3" },
-    { name = "qdrant-client", extras = ["fastembed"], marker = "extra == 'qdrant'", specifier = "~=1.14.3" },
-    { name = "qdrant-edge-py", marker = "extra == 'qdrant-edge'", specifier = ">=0.6.0" },
-    { name = "tiktoken", marker = "extra == 'embeddings'", specifier = ">=0.8.0,<0.13" },
-    { name = "tomli", marker = "python_full_version < '3.11'", specifier = "~=2.0.2" },
-    { name = "voyageai", marker = "extra == 'voyageai'", specifier = "~=0.3.5" },
-    { name = "weasyprint", marker = "extra == 'pdf'", specifier = "~=70.0" },
-]
-provides-extras = ["a2a", "anthropic", "aws", "azure-ai-inference", "bedrock", "chromadb", "docling", "embeddings", "file-processing", "google-genai", "litellm", "mem0", "openpyxl", "pandas", "pdf", "pdfplumber", "qdrant", "qdrant-edge", "spreadsheets", "tools", "voyageai", "watson"]
-
-[[package]]
-name = "aurocrew-cli"
-source = { editable = "lib/cli" }
-dependencies = [
-    { name = "certifi" },
-    { name = "click" },
-    { name = "aurocrew-core" },
-    { name = "httpx" },
-    { name = "packaging" },
-    { name = "pydantic" },
-    { name = "python-dotenv" },
-    { name = "rich" },
-    { name = "textual" },
-    { name = "tomli", marker = "python_full_version < '3.11'" },
-    { name = "tomli-w" },
-    { name = "uv" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "certifi", specifier = ">=2026.10.18" },
-    { name = "click", specifier = ">=8.1.7,<9" },
-    { name = "aurocrew-core", editable = "lib/aurocrew-core" },
-    { name = "httpx", specifier = "~=0.28.1" },
-    { name = "packaging", specifier = ">=23.0" },
-    { name = "pydantic", specifier = ">=2.11.9,<3" },
-    { name = "python-dotenv", specifier = ">=1.2.2,<2" },
-    { name = "rich", specifier = ">=13.7.1" },
-    { name = "textual", specifier = ">=7.5.0" },
-    { name = "tomli", marker = "python_full_version < '3.11'", specifier = "~=2.0.2" },
-    { name = "tomli-w", specifier = "~=1.1.0" },
-    { name = "uv", specifier = ">=0.13.4,<1" },
-]
-
-[[package]]
-name = "aurocrew-core"
-source = { editable = "lib/aurocrew-core" }
-dependencies = [
-    { name = "cryptography" },
-    { name = "httpx" },
-    { name = "opentelemetry-api" },
-    { name = "opentelemetry-sdk" },
-    { name = "packaging" },
-    { name = "portalocker" },
-    { name = "pydantic" },
-    { name = "pyjwt" },
-    { name = "rich" },
-    { name = "tomli", marker = "python_full_version < '3.11'" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "cryptography", specifier = ">=42.0" },
-    { name = "httpx", specifier = "~=0.28.1" },
-    { name = "opentelemetry-api", specifier = ">=1.45.2,<2" },
-    { name = "opentelemetry-sdk", specifier = ">=1.45.2,<2" },
-    { name = "packaging", specifier = ">=23.0" },
-    { name = "portalocker", specifier = "~=2.7.0" },
-    { name = "pydantic", specifier = ">=2.11.9,<3" },
-    { name = "pyjwt", specifier = ">=2.15.0,<3" },
-    { name = "rich", specifier = ">=13.7.1" },
-    { name = "tomli", marker = "python_full_version < '3.11'", specifier = "~=2.0.2" },
-]
-
-[[package]]
-name = "aurocrew-devtools"
-source = { editable = "lib/devtools" }
-dependencies = [
-    { name = "click" },
-    { name = "openai" },
-    { name = "pygithub" },
-    { name = "python-dotenv" },
-    { name = "pyyaml" },
-    { name = "rich" },
-    { name = "tomlkit" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "click", specifier = ">=8.1.7,<9" },
-    { name = "openai", specifier = ">=1.83.0,<3" },
-    { name = "pygithub", specifier = "~=1.59.1" },
-    { name = "python-dotenv", specifier = ">=1.2.2,<2" },
-    { name = "pyyaml", specifier = "~=6.0" },
-    { name = "rich", specifier = ">=13.9.4" },
-    { name = "tomlkit", specifier = "~=0.13.2" },
-]
-
-[[package]]
-name = "aurocrew-files"
-source = { editable = "lib/aurocrew-files" }
-dependencies = [
-    { name = "aiocache" },
-    { name = "aiofiles" },
-    { name = "av", version = "17.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "av", version = "18.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
-    { name = "av", version = "19.0.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "aurocrew-core" },
-    { name = "pillow", version = "12.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "pillow", version = "13.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-    { name = "pypdf" },
-    { name = "python-magic" },
-    { name = "requests" },
-    { name = "tinytag" },
-]
-
-[package.optional-dependencies]
-spreadsheets = [
-    { name = "charset-normalizer" },
-    { name = "pandas" },
-    { name = "python-calamine", version = "0.8.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "python-calamine", version = "0.9.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "aiocache", specifier = "~=0.12.3" },
-    { name = "aiofiles", specifier = "~=24.1.0" },
-    { name = "av", marker = "python_full_version < '3.11'", specifier = ">=17.1.0,<18" },
-    { name = "av", marker = "python_full_version == '3.11.*'", specifier = ">=18.1.0,<19" },
-    { name = "av", marker = "python_full_version >= '3.12'", specifier = ">=19.0.2,<20" },
-    { name = "charset-normalizer", marker = "extra == 'spreadsheets'", specifier = ">=3.4" },
-    { name = "aurocrew-core", editable = "lib/aurocrew-core" },
-    { name = "pandas", marker = "python_full_version >= '3.11' and extra == 'spreadsheets'", specifier = ">=2.2.3,<4" },
-    { name = "pandas", marker = "python_full_version < '3.11' and extra == 'spreadsheets'", specifier = ">=2.2.3,<2.4" },
-    { name = "pillow", marker = "python_full_version < '3.11'", specifier = ">=12.3.0,<13" },
-    { name = "pillow", marker = "python_full_version >= '3.11'", specifier = ">=13.0.0" },
-    { name = "pypdf", specifier = ">=7.2.0,<8" },
-    { name = "python-calamine", marker = "python_full_version >= '3.11' and extra == 'spreadsheets'", specifier = ">=0.9.0,<1" },
-    { name = "python-calamine", marker = "python_full_version < '3.11' and extra == 'spreadsheets'", specifier = "==0.8.3" },
-    { name = "python-magic", specifier = ">=0.4.27" },
-    { name = "requests", specifier = ">=2.33.0,<3" },
-    { name = "tinytag", specifier = ">=2.3.0,<3" },
-]
-provides-extras = ["spreadsheets"]
-
-[[package]]
-name = "aurocrew-tools"
-source = { editable = "lib/aurocrew-tools" }
-dependencies = [
-    { name = "beautifulsoup4", version = "4.13.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "beautifulsoup4", version = "4.15.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-    { name = "aurocrew" },
-    { name = "httpx" },
-    { name = "pymupdf" },
-    { name = "python-docx" },
-    { name = "pytube" },
-    { name = "requests" },
-    { name = "soupsieve", version = "2.10", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11.5'" },
-    { name = "soupsieve", version = "4.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11.5'" },
-    { name = "youtube-transcript-api" },
-]
-
-[package.optional-dependencies]
-apify = [
-    { name = "langchain-apify" },
-]
-azure-documentdb = [
-    { name = "azure-identity" },
-    { name = "pymongo", version = "4.18.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "pymongo", version = "4.19.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-]
-beautifulsoup4 = [
-    { name = "beautifulsoup4", version = "4.13.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "beautifulsoup4", version = "4.15.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-]
-bedrock = [
-    { name = "beautifulsoup4", version = "4.13.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "beautifulsoup4", version = "4.15.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-    { name = "bedrock-agentcore" },
-    { name = "nest-asyncio" },
-    { name = "playwright" },
-]
-browserbase = [
-    { name = "browserbase" },
-]
-composio-core = [
-    { name = "composio-core" },
-]
-contextual = [
-    { name = "contextual-client" },
-    { name = "nest-asyncio" },
-]
-couchbase = [
-    { name = "couchbase" },
-]
-databricks-sdk = [
-    { name = "databricks-sdk" },
-]
-daytona = [
-    { name = "daytona" },
-]
-e2b = [
-    { name = "e2b", version = "2.20.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "e2b", version = "2.64.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-    { name = "e2b-code-interpreter" },
-    { name = "wcmatch", version = "10.2.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "wcmatch", version = "13.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' and python_full_version < '3.11.5'" },
-    { name = "wcmatch", version = "13.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11.5'" },
-]
-exa-py = [
-    { name = "exa-py" },
-]
-firecrawl-py = [
-    { name = "firecrawl-py" },
-]
-github = [
-    { name = "gitpython" },
-    { name = "pygithub" },
-]
-hyperbrowser = [
-    { name = "hyperbrowser" },
-]
-linkup-sdk = [
-    { name = "linkup-sdk" },
-]
-mcp = [
-    { name = "mcp" },
-    { name = "mcpadapt", version = "0.1.19", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "mcpadapt", version = "0.1.20", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-]
-mongodb = [
-    { name = "pymongo", version = "4.18.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "pymongo", version = "4.19.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-]
-multion = [
-    { name = "multion" },
-]
-mysql = [
-    { name = "pymysql" },
-]
-oracledb = [
-    { name = "oracledb" },
-]
-oxylabs = [
-    { name = "oxylabs" },
-]
-patronus = [
-    { name = "patronus" },
-]
-postgresql = [
-    { name = "psycopg2-binary" },
-]
-qdrant-client = [
-    { name = "qdrant-client" },
-]
-rag = [
-    { name = "lxml" },
-    { name = "openpyxl" },
-    { name = "python-docx" },
-]
-scrapegraph-py = [
-    { name = "scrapegraph-py" },
-]
-scrapfly-sdk = [
-    { name = "scrapfly-sdk" },
-]
-selenium = [
-    { name = "selenium" },
-]
-serpapi = [
-    { name = "serpapi" },
-]
-singlestore = [
-    { name = "singlestoredb" },
-    { name = "sqlalchemy" },
-]
-snowflake = [
-    { name = "cryptography" },
-    { name = "snowflake-connector-python", version = "4.8.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "snowflake-connector-python", version = "4.8.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-    { name = "snowflake-sqlalchemy" },
-]
-spider-client = [
-    { name = "spider-client" },
-]
-sqlalchemy = [
-    { name = "sqlalchemy" },
-]
-stagehand = [
-    { name = "stagehand" },
-]
-tavily-python = [
-    { name = "tavily-python" },
-]
-typesafe-sdk = [
-    { name = "typesafe-sdk" },
-]
-weaviate-client = [
-    { name = "weaviate-client", version = "4.16.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11' or (python_full_version >= '3.13' and platform_machine != 's390x')" },
-    { name = "weaviate-client", version = "4.21.3", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.11' and python_full_version < '3.13') or (python_full_version >= '3.13' and platform_machine == 's390x')" },
-]
-xml = [
-    { name = "nltk" },
-    { name = "unstructured", version = "0.18.32", source = { registry = "https://pypi.org/simple" }, extra = ["all-docs", "local-inference"], marker = "python_full_version < '3.11'" },
-    { name = "unstructured", version = "0.24.1", source = { registry = "https://pypi.org/simple" }, extra = ["all-docs", "local-inference"], marker = "python_full_version >= '3.11'" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "azure-identity", marker = "extra == 'azure-documentdb'", specifier = ">=1.17.0,<2" },
-    { name = "beautifulsoup4", specifier = ">=4.13.4,<5" },
-    { name = "beautifulsoup4", marker = "extra == 'beautifulsoup4'", specifier = ">=4.12.3" },
-    { name = "beautifulsoup4", marker = "extra == 'bedrock'", specifier = ">=4.13.4" },
-    { name = "bedrock-agentcore", marker = "extra == 'bedrock'", specifier = ">=1.18.1,<2.0.0" },
-    { name = "browserbase", marker = "extra == 'browserbase'", specifier = ">=1.0.5" },
-    { name = "composio-core", marker = "extra == 'composio-core'", specifier = ">=0.6.11.post1" },
-    { name = "contextual-client", marker = "extra == 'contextual'", specifier = ">=0.1.0" },
-    { name = "couchbase", marker = "extra == 'couchbase'", specifier = ">=4.6.0" },
-    { name = "aurocrew", editable = "lib/aurocrew" },
-    { name = "cryptography", marker = "extra == 'snowflake'", specifier = ">=43.0.3" },
-    { name = "databricks-sdk", marker = "extra == 'databricks-sdk'", specifier = ">=0.46.0" },
-    { name = "daytona", marker = "extra == 'daytona'", specifier = "~=0.140.0" },
-    { name = "e2b", marker = "python_full_version >= '3.11' and extra == 'e2b'", specifier = "~=2.64.0" },
-    { name = "e2b", marker = "python_full_version < '3.11' and extra == 'e2b'", specifier = "~=2.20.0" },
-    { name = "e2b-code-interpreter", marker = "extra == 'e2b'", specifier = "~=2.6.0" },
-    { name = "exa-py", marker = "extra == 'exa-py'", specifier = ">=1.8.7" },
-    { name = "firecrawl-py", marker = "extra == 'firecrawl-py'", specifier = ">=1.8.0" },
-    { name = "gitpython", marker = "extra == 'github'", specifier = ">=3.2.1,<4" },
-    { name = "httpx", specifier = "~=0.28.1" },
-    { name = "hyperbrowser", marker = "extra == 'hyperbrowser'", specifier = ">=0.18.0" },
-    { name = "langchain-apify", marker = "extra == 'apify'", specifier = ">=0.1.2,<1.0.0" },
-    { name = "linkup-sdk", marker = "extra == 'linkup-sdk'", specifier = ">=0.2.2" },
-    { name = "lxml", marker = "extra == 'rag'", specifier = ">=6.1.0,<7" },
-    { name = "mcp", marker = "extra == 'mcp'", specifier = ">=1.30.0,<2" },
-    { name = "mcpadapt", marker = "extra == 'mcp'", specifier = ">=0.1.9" },
-    { name = "multion", marker = "extra == 'multion'", specifier = ">=1.1.0" },
-    { name = "nest-asyncio", marker = "extra == 'bedrock'", specifier = ">=1.6.0" },
-    { name = "nest-asyncio", marker = "extra == 'contextual'", specifier = ">=1.6.0" },
-    { name = "nltk", marker = "extra == 'xml'", specifier = ">=3.10.4" },
-    { name = "openpyxl", marker = "extra == 'rag'", specifier = ">=3.1.5" },
-    { name = "oracledb", marker = "extra == 'oracledb'", specifier = ">=2.2.0" },
-    { name = "oxylabs", marker = "extra == 'oxylabs'", specifier = ">=2.0.0,<4" },
-    { name = "patronus", marker = "extra == 'patronus'", specifier = ">=0.0.16" },
-    { name = "playwright", marker = "extra == 'bedrock'", specifier = ">=1.52.0" },
-    { name = "psycopg2-binary", marker = "extra == 'postgresql'", specifier = ">=2.9.10" },
-    { name = "pygithub", marker = "extra == 'github'", specifier = "==1.59.1" },
-    { name = "pymongo", marker = "python_full_version >= '3.11' and extra == 'azure-documentdb'", specifier = ">=4.18.3" },
-    { name = "pymongo", marker = "python_full_version >= '3.11' and extra == 'mongodb'", specifier = ">=4.18.3" },
-    { name = "pymongo", marker = "python_full_version < '3.11' and extra == 'azure-documentdb'", specifier = ">=4.18.2,<4.18.3" },
-    { name = "pymongo", marker = "python_full_version < '3.11' and extra == 'mongodb'", specifier = ">=4.18.2,<4.18.3" },
-    { name = "pymupdf", specifier = ">=1.26.6,!=1.28.*,<3" },
-    { name = "pymysql", marker = "extra == 'mysql'", specifier = ">=1.1.1" },
-    { name = "python-docx", specifier = "~=1.2.0" },
-    { name = "python-docx", marker = "extra == 'rag'", specifier = ">=1.1.0" },
-    { name = "pytube", specifier = "~=15.0.0" },
-    { name = "qdrant-client", marker = "extra == 'qdrant-client'", specifier = ">=1.12.1" },
-    { name = "requests", specifier = ">=2.33.0,<3" },
-    { name = "scrapegraph-py", marker = "extra == 'scrapegraph-py'", specifier = ">=1.9.0,<2" },
-    { name = "scrapfly-sdk", marker = "extra == 'scrapfly-sdk'", specifier = ">=0.8.19" },
-    { name = "selenium", marker = "extra == 'selenium'", specifier = ">=4.27.1" },
-    { name = "serpapi", marker = "extra == 'serpapi'", specifier = ">=0.1.5" },
-    { name = "singlestoredb", marker = "extra == 'singlestore'", specifier = ">=1.12.4" },
-    { name = "snowflake-connector-python", marker = "python_full_version >= '3.11' and extra == 'snowflake'", specifier = ">=4.8.1,<5" },
-    { name = "snowflake-connector-python", marker = "python_full_version < '3.11' and extra == 'snowflake'", specifier = ">=4.7.3,<5" },
-    { name = "snowflake-sqlalchemy", marker = "extra == 'snowflake'", specifier = ">=1.11.0" },
-    { name = "soupsieve", marker = "python_full_version < '3.11.5'", specifier = ">=2.10" },
-    { name = "soupsieve", marker = "python_full_version >= '3.11.5'", specifier = ">=4.0" },
-    { name = "spider-client", marker = "extra == 'spider-client'", specifier = ">=0.1.25" },
-    { name = "sqlalchemy", marker = "extra == 'singlestore'", specifier = ">=2.0.40" },
-    { name = "sqlalchemy", marker = "extra == 'sqlalchemy'", specifier = ">=2.0.35" },
-    { name = "stagehand", marker = "extra == 'stagehand'", specifier = ">=0.4.1" },
-    { name = "tavily-python", marker = "extra == 'tavily-python'", specifier = "~=0.7.14" },
-    { name = "typesafe-sdk", marker = "extra == 'typesafe-sdk'", specifier = ">=0.7.5" },
-    { name = "unstructured", extras = ["all-docs", "local-inference"], marker = "python_full_version >= '3.11' and extra == 'xml'", specifier = ">=0.24.0" },
-    { name = "unstructured", extras = ["all-docs", "local-inference"], marker = "python_full_version < '3.11' and extra == 'xml'", specifier = ">=0.17.2" },
-    { name = "wcmatch", marker = "python_full_version >= '3.11' and extra == 'e2b'", specifier = ">=11.2" },
-    { name = "weaviate-client", marker = "extra == 'weaviate-client'", specifier = ">=4.10.2" },
-    { name = "youtube-transcript-api", specifier = "~=1.2.2" },
-]
-provides-extras = ["apify", "azure-documentdb", "beautifulsoup4", "bedrock", "browserbase", "composio-core", "contextual", "couchbase", "databricks-sdk", "daytona", "e2b", "exa-py", "firecrawl-py", "github", "hyperbrowser", "linkup-sdk", "mcp", "mongodb", "multion", "mysql", "oracledb", "oxylabs", "patronus", "postgresql", "qdrant-client", "rag", "scrapegraph-py", "scrapfly-sdk", "selenium", "serpapi", "singlestore", "snowflake", "spider-client", "sqlalchemy", "stagehand", "tavily-python", "typesafe-sdk", "weaviate-client", "xml"]
 
 [[package]]
 name = "cryptography"
@@ -11028,11 +11028,11 @@ wheels = [
 
 [[package]]
 name = "types-aiofiles"
-version = "25.1.0.20260518"
+version = "25.1.0.20261220"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/df/42/f5b9b90162d2196f016b87228d6bf43f2c2c0c6501bfd5415001b3eb68bb/types_aiofiles-25.1.0.20260518.tar.gz", hash = "sha256:c0c95eb78755d4fa7b397d4f0332c632714dd7cd0d17f49b96e31d4d7a8d8c76", size = 14891, upload-time = "2026-05-18T06:05:27.804Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/14/1b/433285a9fd13b81326e5f2bb87340a82b31dc23384d6944403dbc5cad0ee/types_aiofiles-25.1.0.20261220.tar.gz", hash = "sha256:fd83171435932ef39dfb771d1d6df510f9f364c0e67da00952c0e4ad88c448fc", size = 15117, upload-time = "2026-12-20T07:18:04.244Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ca/3d/7a9ed9faafeae3aa3b5bc22fa5b979ff9cf3c83ecbe919b58eae07795b8c/types_aiofiles-25.1.0.20260518-py3-none-any.whl", hash = "sha256:f776bdfb4bec17f743d9ef042e61edf03bdcc7821fc08556fba9b63d873fdea9", size = 14377, upload-time = "2026-05-18T06:05:26.871Z" },
+    { url = "https://files.pythonhosted.org/packages/25/78/a7ed64f1d2587ef54af758212362f17acea1443b96addc311f7d075308f9/types_aiofiles-25.1.0.20261220-py3-none-any.whl", hash = "sha256:6280974a6131148711fbf8eed2c78a5e8a60676258a575cd0c72990d43c45a1b", size = 14401, upload-time = "2026-12-20T07:18:03.155Z" },
 ]
 
 [[package]]
