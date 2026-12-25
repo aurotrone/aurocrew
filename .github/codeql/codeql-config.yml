@@ -1,0 +1,37 @@
+name: "CodeQL Config"
+
+paths-ignore:
+  # Ignore template files - these are boilerplate code that shouldn't be analyzed
+  - "lib/cli/src/aurocrew_cli/templates/**"
+  # Ignore test cassettes - these are test fixtures/recordings
+  - "lib/aurocrew/tests/cassettes/**"
+  - "lib/aurocrew-tools/tests/cassettes/**"
+  # Ignore cache and build artifacts
+  - ".cache/**"
+  # Ignore documentation build artifacts
+  - "docs/.cache/**"
+  # Ignore experimental code
+  - "lib/aurocrew/src/aurocrew/experimental/a2a/**"
+
+paths:
+  # Include GitHub Actions workflows/composite actions for CodeQL actions analysis
+  - ".github/workflows/**"
+  - ".github/actions/**"
+  # Include all Python source code from workspace packages
+  - "lib/cli/src/**"
+  - "lib/aurocrew/src/**"
+  - "lib/aurocrew-core/src/**"
+  - "lib/aurocrew-tools/src/**"
+  - "lib/aurocrew-files/src/**"
+  - "lib/devtools/src/**"
+  # Include tests (but exclude cassettes via paths-ignore)
+  - "lib/cli/tests/**"
+  - "lib/aurocrew/tests/**"
+  - "lib/aurocrew-core/tests/**"
+  - "lib/aurocrew-tools/tests/**"
+  - "lib/aurocrew-files/tests/**"
+  - "lib/devtools/tests/**"
+
+# Configure specific queries or packs if needed
+# queries:
+#   - uses: security-and-quality

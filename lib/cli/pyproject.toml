@@ -1,0 +1,41 @@
+[project]
+name = "aurocrew-cli"
+dynamic = ["version"]
+description = "CLI for Aurocrew — scaffold, run, deploy and manage AI agent crews."
+readme = "README.md"
+authors = [
+    { name = "Joao Moura", email = "joao@aurocrew.com" }
+]
+requires-python = ">=3.10, <3.14"
+dependencies = [
+    "aurocrew-core==1.15.54",
+    "click>=8.1.7,<9",
+    "pydantic>=2.11.9,<3",
+    "httpx~=0.28.1",
+    "rich>=13.7.1",
+    "tomli~=2.0.2; python_version < '3.11'",
+    "tomli-w~=1.1.0",
+    "packaging>=23.0",
+    "python-dotenv>=1.2.2,<2",
+    "uv>=0.13.4,<1",
+    "textual>=7.5.0",
+    "certifi>=2026.10.18",
+]
+
+[project.urls]
+Homepage = "https://aurocrew.com"
+Documentation = "https://docs.aurocrew.com"
+Repository = "https://github.com/aurocrewInc/aurocrew"
+
+[project.scripts]
+aurocrew = "aurocrew_cli.cli:aurocrew"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/aurocrew_cli/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aurocrew_cli"]
